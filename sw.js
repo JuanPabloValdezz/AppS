@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evaluacion-so-v10';
+const CACHE_NAME = 'evaluacion-so-v13';
 const ASSETS = [
   '/so/',
   '/so/index.html',
