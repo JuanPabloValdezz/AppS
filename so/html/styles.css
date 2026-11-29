@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #E2E5E9;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#phone-frame {
+  overscroll-behavior: none;
+}
+
+button,
+input,
+label {
+  touch-action: manipulation;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter {
+  animation: fadeInSlide 0.24s ease-out forwards;
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dinoJump {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(-14px);
+  }
+  65% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(4px);
+  }
+}
+
+.waiting-hero-float {
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+.waiting-hero-blend {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 99%);
+  mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 72%, rgba(0, 0, 0, 0) 99%);
+}
+
+.dino-jump {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dinoJump 1.1s ease-in-out infinite;
+}
+
+.cloud-drift {
+  animation: cloudDrift 4.2s ease-in-out infinite;
+}
+
+.phone-scroll {
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+
+.option-card {
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid #E5E7EB;
+  background-color: #FAFAFA;
+  color: #4B5563;
+}
+
+.option-card:hover {
+  border-color: #CBD5E1;
+  background-color: #F3F4F6;
+}
+
+.option-card.selected {
+  border: 2px solid #4A90E2;
+  background-color: #F0F6FF;
+  color: #357ABD;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.16);
+}
