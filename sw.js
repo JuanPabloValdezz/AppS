@@ -1,8 +1,9 @@
-const CACHE_NAME = 'evaluacion-so-v13';
+const CACHE_NAME = 'eval-so-v2'; // subí este número para forzar la actualización
 const ASSETS = [
-  '/so/',
-  '/so/index.html',
-  '/so/manifest.json'
+  './',
+  './index.html',
+  './styles.css',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {

@@ -431,7 +431,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </div>
-            <span id="exam-timer" class="flex-1 text-center text-[13.5px] font-bold tracking-wider text-white">30:00</span>
+            <span id="exam-timer" class="flex-1 text-center text-[13.5px] font-bold tracking-wider text-white">40:00</span>
           </div>
 
           <div class="flex items-center space-x-1.5 shrink-0">
@@ -445,7 +445,7 @@
         </div>
 
         <p id="question-counter" class="text-center text-[13px] font-bold text-white mb-2">
-          Pregunta 1 de 15
+          Pregunta 1 de 20
         </p>
 
         <div class="w-full h-3.5 bg-white rounded-full p-1 overflow-hidden shadow-inner flex items-center">
@@ -506,17 +506,23 @@
     </section>
 
     <!-- =====================================================================
-         PANTALLA 4: ENVIANDO RESPUESTAS
+         PANTALLA 4: ENVIANDO RESPUESTAS Y RESULTADOS DEL EXAMEN
+         ===================================================================== -->
+    <!-- =====================================================================
+         PANTALLA 4: ENVIANDO RESPUESTAS / RESULTADOS DE EXAMEN
          ===================================================================== -->
     <section id="screen-submit" class="hidden flex-1 flex flex-col bg-[#F2F2F2] overflow-y-auto phone-scroll screen-enter">
       <div class="bg-[#3A3A3A] text-white px-5 pt-5 pb-7 rounded-b-[26px] shadow-md shrink-0 text-center">
-        <h1 class="text-[22px] font-bold text-[#F5A623] tracking-tight">Enviando Respuestas</h1>
-        <p class="text-[12.5px] text-gray-200 mt-1">
+        <h1 id="submit-header-title" class="text-[22px] font-bold text-[#F5A623] tracking-tight leading-tight">
+          Enviando Respuestas
+        </h1>
+        <p id="submit-header-subtitle" class="text-[12.5px] text-gray-200 mt-1">
           Sincronizando respuestas del examen
         </p>
       </div>
 
-      <div class="flex-1 px-4 pt-5 pb-6 flex flex-col justify-between space-y-4">
+      <!-- VISTA A: ESPERANDO INTERNET / ENVIANDO -->
+      <div id="submit-sending-view" class="flex-1 px-4 pt-5 pb-6 flex flex-col justify-between space-y-4">
         <div class="space-y-3.5">
           <button
             id="btn-activate-internet"
@@ -561,24 +567,41 @@
             <div class="space-y-1 text-[13px] text-gray-700">
               <p><span class="font-medium text-gray-500">Examen:</span> <span id="summary-exam" class="font-semibold text-gray-800">2026102601</span></p>
               <p><span class="font-medium text-gray-500">Estudiante:</span> <span id="summary-student" class="font-semibold text-gray-800">64854</span></p>
-              <p><span class="font-medium text-gray-500">Respuestas:</span> <span id="summary-answers" class="font-semibold text-gray-800">15</span></p>
+              <p><span class="font-medium text-gray-500">Respuestas:</span> <span id="summary-answers" class="font-semibold text-gray-800">20</span></p>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div id="final-success-block" class="hidden pt-2 text-center space-y-1.5 screen-enter">
-            <div class="flex items-center justify-center space-x-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#4CAF50] text-white shadow-sm">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
-              </span>
-              <span class="text-[18px] font-extrabold text-[#222222]">Enviado Exitosamente</span>
-            </div>
-            <p class="text-[12.5px] text-gray-600 font-medium">
-              Respuestas enviadas correctamente
+      <!-- VISTA B: RESULTADOS DE EXAMEN (AL ACTIVAR INTERNET) -->
+     <!-- VISTA B: RESULTADOS DE EXAMEN (AL ACTIVAR INTERNET) -->
+      <div id="submit-result-view" class="hidden flex-1 px-4 py-5 flex flex-col screen-enter">
+        <div class="w-full flex-1 bg-white rounded-2xl px-6 py-10 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-gray-100 flex flex-col items-center justify-evenly gap-6">
+          <h2 class="text-[25px] font-extrabold text-[#2E3033] text-center leading-tight">
+            ¡Examen<br />Completado!
+          </h2>
+
+          <div class="w-full rounded-xl bg-[#E8F8F0] border-l-[4px] border-l-[#2ECC71] px-5 py-6 text-center">
+            <p class="text-[16px] font-bold text-[#1E8449] leading-snug">
+              Estado del envío correcto
             </p>
-            <p id="redirect-notice" class="text-[11.5px] text-gray-400 pt-1">
-              Sincronización completada con el servidor
+          </div>
+
+          <div class="w-full rounded-xl bg-[#F8F9FA] border-l-[4px] border-l-[#3498DB] px-5 py-6 text-left space-y-2.5">
+            <p class="text-[13.5px] font-semibold text-gray-500">
+              Mensaje del Examen:
+            </p>
+            <p class="text-[15.5px] font-bold text-[#2E3033] leading-relaxed">
+              Examen finalizado. Las calificaciones serán publicadas con posterioridad.
+            </p>
+          </div>
+
+          <div class="pt-2 text-center space-y-1.5">
+            <p class="text-[13.5px] font-medium text-gray-500">
+              Examen Completado
+            </p>
+            <p class="text-[14px] font-bold text-[#2E3033] leading-snug">
+              Código examen: <span id="result-exam-code"></span> | Legajo: <span id="result-legajo"></span>
             </p>
           </div>
         </div>
@@ -864,6 +887,56 @@
           'Compilar código en tiempo de ejecución directamente sobre el hardware',
           'Evitar que el procesador utilice interrupciones por temporizador'
         ]
+      },
+      {
+        id: 16,
+        question: '¿En qué consiste la anomalía de Belady en algoritmos de sustitución de páginas como FIFO?',
+        options: [
+          'Al aumentar el tamaño de página, la tabla de páginas crece de forma exponencial',
+          'Se produce únicamente en los algoritmos de pila como LRU y el algoritmo óptimo',
+          'Aumentar el número de marcos asignados puede incrementar la tasa de fallos de página',
+          'El proceso libera todos sus marcos automáticamente al detectar un fallo de página'
+        ]
+      },
+      {
+        id: 17,
+        question: '¿Qué diferencia a un enlace simbólico de un enlace duro (hard link) en sistemas UNIX?',
+        options: [
+          'El enlace simbólico comparte el mismo inodo y aumenta el contador de referencias del archivo',
+          'El enlace simbólico guarda una ruta y puede apuntar a directorios o a otro sistema de archivos',
+          'Si se borra el archivo original, el enlace simbólico conserva intactos los bloques de datos',
+          'El enlace duro ocupa siempre un bloque de datos extra para guardar la ruta absoluta'
+        ]
+      },
+      {
+        id: 18,
+        question: '¿Cuál es la principal desventaja de la asignación enlazada clásica de bloques en disco (sin tabla FAT)?',
+        options: [
+          'Sufre una grave fragmentación externa que obliga a compactar el disco periódicamente',
+          'Exige declarar el tamaño máximo exacto del archivo en el momento de su creación',
+          'Resulta ineficiente para el acceso directo porque obliga a recorrer los punteros secuencialmente',
+          'Impide que el archivo crezca dinámicamente aunque existan bloques libres en el volumen'
+        ]
+      },
+      {
+        id: 19,
+        question: '¿Por qué suele preferirse RAID nivel 5 frente a RAID nivel 4 en entornos con múltiples escrituras?',
+        options: [
+          'Distribuye los bloques de paridad entre todos los discos, evitando el cuello de botella en un único disco de paridad',
+          'Utiliza duplicación en espejo sin paridad y elimina cualquier sobrecarga al escribir',
+          'Emplea redundancia P+Q capaz de tolerar la caída simultánea de hasta dos discos',
+          'Prescinde de la distribución en bandas para evitar el ciclo de lectura-modificación-escritura'
+        ]
+      },
+      {
+        id: 20,
+        question: '¿Cuál es la ventaja principal de utilizar DMA (Acceso Directo a Memoria) frente a la E/S programada (PIO)?',
+        options: [
+          'Elimina por completo el uso de interrupciones al finalizar la transferencia de datos',
+          'Permite que un proceso en modo usuario ejecute instrucciones de E/S sin pasar por el kernel',
+          'Reemplaza la caché de la controladora duplicando el tamaño físico de los sectores del disco',
+          'Descarga a la CPU de transferir byte a byte, interrumpiéndola recién al completarse el bloque completo'
+        ]
       }
     ];
 
@@ -875,7 +948,7 @@
       preExamInternetOff: false,
       currentQuestionIndex: 0,
       answers: new Array(EXAM_QUESTIONS.length).fill(null),
-      timeRemainingSeconds: 30 * 60,
+      timeRemainingSeconds: 40 * 60,
       timerInterval: null,
       isOnline: false,
       isSubmitted: false
@@ -1112,7 +1185,7 @@
     function startExam() {
       appState.currentQuestionIndex = 0;
       appState.answers = new Array(EXAM_QUESTIONS.length).fill(null);
-      appState.timeRemainingSeconds = 30 * 60;
+      appState.timeRemainingSeconds = 40 * 60;
       appState.isOnline = false;
       appState.isSubmitted = false;
 
@@ -1260,9 +1333,18 @@
       appState.isOnline = false;
       appState.isSubmitted = false;
 
+      document.getElementById('submit-header-title').textContent = 'Enviando Respuestas';
+      document.getElementById('submit-header-subtitle').textContent = 'Sincronizando respuestas del examen';
+
+      document.getElementById('submit-sending-view').classList.remove('hidden');
+      document.getElementById('submit-result-view').classList.add('hidden');
+
       document.getElementById('summary-exam').textContent = appState.examCode;
       document.getElementById('summary-student').textContent = appState.legajo;
       document.getElementById('summary-answers').textContent = `${answeredCount}`;
+
+      document.getElementById('result-exam-code').textContent = appState.examCode;
+      document.getElementById('result-legajo').textContent = appState.legajo;
 
       document.getElementById('btn-activate-internet').classList.remove('hidden');
 
@@ -1275,8 +1357,6 @@
 
       document.getElementById('sync-status-line1').innerHTML = '⏳ Esperando conexión a internet...';
       document.getElementById('sync-status-line2').innerHTML = 'Estado: Preparando...';
-
-      document.getElementById('final-success-block').classList.add('hidden');
 
       goToScreen('submit');
     }
@@ -1295,12 +1375,19 @@
       label.textContent = 'Conectado (WiFi)';
 
       document.getElementById('sync-status-line1').innerHTML = '✅ Conexión verificada - Enviando respuestas...';
-      document.getElementById('sync-status-line2').innerHTML = 'Estado: Preparando...';
+      document.getElementById('sync-status-line2').innerHTML = 'Estado: Enviando...';
 
       setTimeout(() => {
         appState.isSubmitted = true;
-        document.getElementById('sync-status-line2').innerHTML = 'Estado: Enviado ✓';
-        document.getElementById('final-success-block').classList.remove('hidden');
+
+        document.getElementById('submit-header-title').textContent = 'Resultados de Examen';
+        document.getElementById('submit-header-subtitle').textContent = 'Tu evaluación ha sido completada';
+
+        document.getElementById('result-exam-code').textContent = appState.examCode;
+        document.getElementById('result-legajo').textContent = appState.legajo;
+
+        document.getElementById('submit-sending-view').classList.add('hidden');
+        document.getElementById('submit-result-view').classList.remove('hidden');
       }, 1500);
     }
 
