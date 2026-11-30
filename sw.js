@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eval-so-v2'; // subí este número para forzar la actualización
+const CACHE_NAME = 'eval-so-v4'; // subí este número para forzar la actualización
 const ASSETS = [
   './',
   './index.html',

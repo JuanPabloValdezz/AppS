@@ -12,18 +12,18 @@ html {
   background-color: #3A3A3A;
   overflow: hidden;
   overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
+  touch-action: manipulation;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: #3A3A3A;
   -webkit-tap-highlight-color: transparent;
@@ -38,6 +38,7 @@ body {
 
 #phone-frame {
   overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
 button,
@@ -153,7 +154,161 @@ label {
   box-shadow: 0 2px 8px rgba(74, 144, 226, 0.16);
 }
 
-/* Empuja el contenido de cada encabezado debajo de la Isla Dinámica sin cortar el fondo gris */
+/* Pantalla de Resultados */
+.results-header {
+  background-color: #2f2a29;
+  color: #ffffff;
+  padding: 22px 20px 18px 20px;
+  text-align: center;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.results-header h1 {
+  color: #f59c24;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.results-header p {
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.results-main {
+  flex: 1;
+  padding: 14px 16px 16px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.results-card {
+  background-color: #f9f6f4;
+  width: 100%;
+  border-radius: 24px;
+  padding: 24px 22px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.results-card-title {
+  color: #2b2625;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.results-status-box {
+  width: 100%;
+  background: linear-gradient(180deg, #ebf9f0 0%, #dcf3e4 100%);
+  border-left: 4px solid #22a055;
+  border-radius: 12px;
+  padding: 16px 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(34, 160, 85, 0.08);
+}
+
+.results-status-box p {
+  color: #16793e;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.results-message-box {
+  width: 100%;
+  background-color: #ffffff;
+  border-left: 4px solid #3b76c4;
+  border-radius: 12px;
+  padding: 16px 16px 18px 16px;
+  text-align: left;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.results-message-box .label {
+  color: #5c5755;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.results-message-box .text {
+  color: #2b2625;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.results-exam-meta {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.results-exam-meta .status-small {
+  color: #6b6664;
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.results-exam-meta .code-info {
+  color: #2b2625;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.results-btn-return {
+  width: 100%;
+  background-color: #f39522;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 18px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(243, 149, 34, 0.3);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.results-btn-return:hover {
+  background-color: #e08415;
+}
+
+.results-btn-return:active {
+  transform: scale(0.985);
+}
+
+/* Fija la pantalla y extiende cada encabezado detrás de la barra de estado / Isla Dinámica */
 @media (max-width: 639px) {
   #phone-frame {
     position: fixed;
@@ -177,5 +332,13 @@ label {
   #screen-exam > div:first-child,
   #screen-submit > div:first-child {
     padding-top: calc(1rem + env(safe-area-inset-top));
+  }
+
+  #screen-results .results-header {
+    padding-top: calc(22px + env(safe-area-inset-top));
+  }
+
+  #screen-results .results-main {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
